@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020d19">
+  <title>Pelagia — A living gallery of jellyfish</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="ocean.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="water" aria-label="Interactive jellyfish. Move to steer, click or press Space to pulse. Use the left and right arrow keys to change species."></canvas>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" width="40" height="44">Pelagia</div>
+      <div class="tools">
+        <button id="sound" aria-pressed="false" title="Toggle sound (M)">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Sound off</span>
+        </button>
+        <button id="motion" class="circle" aria-label="Pause motion" title="Pause motion (P)">
+          <svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12m6-12v12"/><path class="play" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </header>
+    <section class="intro" aria-live="polite" aria-atomic="true">
+      <div class="eyebrow">Specimen <span id="number">01</span></div>
+      <h1>Crystal Jelly</h1>
+      <p class="latin"><i>Aequorea victoria</i></p>
+      <button id="discover" aria-haspopup="dialog">View details
+        <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+      </button>
+    </section>
+    <footer>
+      <nav aria-label="Species">
+        <button id="prev" class="circle" title="Previous species (←)" aria-label="Previous species">
+          <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        </button>
+        <button id="next" class="circle" title="Next species (→)" aria-label="Next species">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </button>
+        <div class="steps">
+          <button aria-label="Crystal Jelly" aria-current="true"></button>
+          <button aria-label="Sea Nettle"></button>
+          <button aria-label="Lion’s Mane"></button>
+        </div>
+      </nav>
+      <div class="help">
+        <span class="desktop"><svg viewBox="0 0 22 28"><rect x="3" y="2" width="16" height="24" rx="8"/><path d="M11 8v4"/></svg>Move to guide <b></b> Click to pulse</span>
+        <span class="touch">Swipe to explore <b></b> Tap to pulse</span>
+        <button id="expand" class="circle" aria-label="Enter fullscreen" title="Enter fullscreen (F)">
+          <svg viewBox="0 0 24 24"><path class="expand" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path class="shrink" d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="species-title">
+    <div class="sheet">
+      <button class="circle" id="close" title="Close (Esc)" aria-label="Close details" autofocus>
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+      <div class="eyebrow">Field notes</div>
+      <h2 id="species-title"></h2>
+      <p class="latin"><i></i></p>
+      <p class="note"></p>
+      <dl>
+        <div><dt>Bell diameter</dt><dd></dd></div>
+        <div><dt>Range</dt><dd></dd></div>
+        <div><dt>Diet</dt><dd></dd></div>
+      </dl>
+      <a target="_blank" rel="noopener noreferrer">Monterey Bay Aquarium <svg viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>
